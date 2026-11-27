@@ -47,7 +47,15 @@ class Bootstrap {
 	 * Bootstrap.
 	 */
 	public function _bootstrap() {
-		require UNITONE_SNOW_MONKEY_BLOCKS_INTEGRATOR_PATH . '/inc/updater.php';
+		add_action(
+			'after_setup_theme',
+			function () {
+				if ( class_exists( \Unitone\App\Controller\Manager::class ) ) {
+					require UNITONE_SNOW_MONKEY_BLOCKS_INTEGRATOR_PATH . '/inc/updater.php';
+				}
+			}
+		);
+
 		require UNITONE_SNOW_MONKEY_BLOCKS_INTEGRATOR_PATH . '/inc/i18n.php';
 
 		if ( ! class_exists( '\Snow_Monkey\Plugin\Blocks\Bootstrap' ) ) {
